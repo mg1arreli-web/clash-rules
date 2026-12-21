@@ -34,6 +34,9 @@ function main(config, profileName) {
   const proxyGroup = detectProxyGroup(config);
   const proxyServerDirectRules = collectProxyServerCidrs(config);
 
+  // 确保 PROCESS-NAME 规则（OneDrive / Steam / Logitech / Antigravity 遥测拦截）在所有客户端稳定生效
+  config["find-process-mode"] = "always";
+
   config["rule-providers"] = {
     "gh-reject": {
       type: "http",
