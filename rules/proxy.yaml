@@ -1,0 +1,33 @@
+# Custom PROXY rules (behavior: classical)
+# 高优先级代理名单：放在 Microsoft / Direct 之前，避免 GitHub 与常用 AI 服务被直连规则误放行
+payload:
+  # GitHub（避免被 Microsoft 相关规则连带直连）
+  - DOMAIN-SUFFIX,github.com
+  - DOMAIN-SUFFIX,githubusercontent.com
+  - DOMAIN-SUFFIX,githubassets.com
+  - DOMAIN-SUFFIX,github.io
+  - DOMAIN-SUFFIX,github.dev
+  - DOMAIN-SUFFIX,githubapp.com
+  - DOMAIN-SUFFIX,ghcr.io
+  - DOMAIN-SUFFIX,npmjs.org
+
+  # Google / Gemini / Antigravity
+  - DOMAIN-SUFFIX,antigravity.google.com
+  - DOMAIN-SUFFIX,googleapis.com
+  - DOMAIN-SUFFIX,googleusercontent.com
+  - DOMAIN-SUFFIX,gstatic.com
+  - DOMAIN-SUFFIX,google.com
+  - DOMAIN-SUFFIX,goog
+  - DOMAIN-SUFFIX,gvt1.com
+  - DOMAIN-SUFFIX,gvt2.com
+
+  # AI 工具与开发服务
+  - DOMAIN-SUFFIX,openai.com
+  - DOMAIN-SUFFIX,chatgpt.com
+  - DOMAIN-SUFFIX,oaistatic.com
+  - DOMAIN-SUFFIX,oaiusercontent.com
+  - DOMAIN-SUFFIX,anthropic.com
+  - DOMAIN-SUFFIX,claude.ai
+  - DOMAIN-SUFFIX,cursor.sh
+  - DOMAIN-SUFFIX,cursor.com
+  - DOMAIN-SUFFIX,huggingface.co

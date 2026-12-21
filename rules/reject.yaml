@@ -1,0 +1,14 @@
+# Custom REJECT rules (behavior: classical)
+# 拦截广告 / Bilibili P2P、STUN、PCDN、MCDN 探测，防止异常上行与代理刷屏
+payload:
+  - DOMAIN,stun.chat.bilibili.com
+  - DOMAIN,stun6.chat.bilibili.com
+  - DOMAIN-REGEX,^stun\d*\.chat\.bilibili\.com$
+  - DOMAIN-SUFFIX,mcdn.bilivideo.cn
+  - DOMAIN-SUFFIX,mcdn.bilivideo.com
+  - DOMAIN-SUFFIX,pcdn.bilivideo.cn
+  - DOMAIN-SUFFIX,pcdn.bilivideo.com
+  - DOMAIN-SUFFIX,p2p.bilivideo.cn
+  - DOMAIN-SUFFIX,p2p.bilivideo.com
+  - DOMAIN-SUFFIX,szbdyd.com
+  - DOMAIN,live-trace.bilibili.com
