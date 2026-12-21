@@ -1,6 +1,7 @@
 # Custom REJECT rules (behavior: classical)
-# 拦截广告 / Bilibili P2P、STUN、PCDN、MCDN 探测，防止异常上行与代理刷屏
+# 拦截广告 / Bilibili P2P、STUN、PCDN、MCDN 探测，以及 Antigravity Clearcut 大流量遥测上报
 payload:
+  # Bilibili P2P / STUN / PCDN / MCDN
   - DOMAIN,stun.chat.bilibili.com
   - DOMAIN,stun6.chat.bilibili.com
   - DOMAIN-REGEX,^stun\d*\.chat\.bilibili\.com$
@@ -12,3 +13,14 @@ payload:
   - DOMAIN-SUFFIX,p2p.bilivideo.com
   - DOMAIN-SUFFIX,szbdyd.com
   - DOMAIN,live-trace.bilibili.com
+
+  # Antigravity Clearcut 遥测上报（play.googleapis.com/log）
+  # 仅按进程名精准拦截 Antigravity 后台遥测，不影响 Android Google Play 与正常 AI 对话（daily-cloudcode-pa / aicode）
+  - AND,((PROCESS-NAME,language_server.exe),(DOMAIN,play.googleapis.com))
+  - AND,((PROCESS-NAME,language_server_windows_x64.exe),(DOMAIN,play.googleapis.com))
+  - AND,((PROCESS-NAME,Antigravity.exe),(DOMAIN,play.googleapis.com))
+  - AND,((PROCESS-NAME,language_server),(DOMAIN,play.googleapis.com))
+  - AND,((PROCESS-NAME,language_server_macos_arm64),(DOMAIN,play.googleapis.com))
+  - AND,((PROCESS-NAME,language_server_linux_x64),(DOMAIN,play.googleapis.com))
+  - AND,((PROCESS-NAME,Antigravity),(DOMAIN,play.googleapis.com))
+

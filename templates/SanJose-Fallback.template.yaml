@@ -1,7 +1,7 @@
 # ============================================================
 # San Jose 三线自动回退配置模板（脱敏公开版）
-# 规则全部通过 GitHub 动态订阅同步，本文件不含任何节点密钥/IP
-# 使用前请将 <VPS_IP> / <PASSWORD> / <UUID> / <PUBLIC_KEY> / <SHORT_ID> 替换为本机实际凭据
+# 全部规则统一托管于 https://github.com/mg1arreli-web/clash-rules
+# 本地文件只保存节点与策略组，不硬编码任何域名规则
 # ============================================================
 port: 7890
 socks-port: 7891
@@ -72,96 +72,23 @@ proxy-groups:
       - DIRECT
 
 rule-providers:
-  custom-reject:
-    type: http
-    behavior: classical
-    url: "https://fastly.jsdelivr.net/gh/mg1arreli-web/clash-rules@main/rules/reject.yaml"
-    path: ./ruleset/custom-reject.yaml
-    interval: 3600
-  custom-proxy:
-    type: http
-    behavior: classical
-    url: "https://fastly.jsdelivr.net/gh/mg1arreli-web/clash-rules@main/rules/proxy.yaml"
-    path: ./ruleset/custom-proxy.yaml
-    interval: 3600
-  custom-direct:
-    type: http
-    behavior: classical
-    url: "https://fastly.jsdelivr.net/gh/mg1arreli-web/clash-rules@main/rules/direct.yaml"
-    path: ./ruleset/custom-direct.yaml
-    interval: 3600
-  reject:
-    type: http
-    behavior: domain
-    url: "https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/reject.txt"
-    path: ./ruleset/reject.yaml
-    interval: 86400
-  icloud:
-    type: http
-    behavior: domain
-    url: "https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/icloud.txt"
-    path: ./ruleset/icloud.yaml
-    interval: 86400
-  apple:
-    type: http
-    behavior: domain
-    url: "https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/apple.txt"
-    path: ./ruleset/apple.yaml
-    interval: 86400
-  google:
-    type: http
-    behavior: domain
-    url: "https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/google.txt"
-    path: ./ruleset/google.yaml
-    interval: 86400
-  proxy:
-    type: http
-    behavior: domain
-    url: "https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/proxy.txt"
-    path: ./ruleset/proxy.yaml
-    interval: 86400
-  direct:
-    type: http
-    behavior: domain
-    url: "https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/direct.txt"
-    path: ./ruleset/direct.yaml
-    interval: 86400
-  gfw:
-    type: http
-    behavior: domain
-    url: "https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/gfw.txt"
-    path: ./ruleset/gfw.yaml
-    interval: 86400
-  lancidr:
-    type: http
-    behavior: ipcidr
-    url: "https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/lancidr.txt"
-    path: ./ruleset/lancidr.yaml
-    interval: 86400
-  cncidr:
-    type: http
-    behavior: ipcidr
-    url: "https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/cncidr.txt"
-    path: ./ruleset/cncidr.yaml
-    interval: 86400
+  gh-reject:        { type: http, behavior: classical, url: "https://fastly.jsdelivr.net/gh/mg1arreli-web/clash-rules@main/rules/reject.yaml",         path: ./ruleset/gh-reject.yaml,        interval: 3600  }
+  gh-reject-domain: { type: http, behavior: domain,    url: "https://fastly.jsdelivr.net/gh/mg1arreli-web/clash-rules@main/bundle/reject-domain.yaml", path: ./ruleset/gh-reject-domain.yaml, interval: 86400 }
+  gh-proxy:         { type: http, behavior: classical, url: "https://fastly.jsdelivr.net/gh/mg1arreli-web/clash-rules@main/rules/proxy.yaml",          path: ./ruleset/gh-proxy.yaml,         interval: 3600  }
+  gh-direct:        { type: http, behavior: classical, url: "https://fastly.jsdelivr.net/gh/mg1arreli-web/clash-rules@main/rules/direct.yaml",         path: ./ruleset/gh-direct.yaml,        interval: 3600  }
+  gh-proxy-domain:  { type: http, behavior: domain,    url: "https://fastly.jsdelivr.net/gh/mg1arreli-web/clash-rules@main/bundle/proxy-domain.yaml",  path: ./ruleset/gh-proxy-domain.yaml,  interval: 86400 }
+  gh-direct-domain: { type: http, behavior: domain,    url: "https://fastly.jsdelivr.net/gh/mg1arreli-web/clash-rules@main/bundle/direct-domain.yaml", path: ./ruleset/gh-direct-domain.yaml, interval: 86400 }
+  gh-cn-ip:         { type: http, behavior: ipcidr,    url: "https://fastly.jsdelivr.net/gh/mg1arreli-web/clash-rules@main/bundle/cn-ip.yaml",         path: ./ruleset/gh-cn-ip.yaml,         interval: 86400 }
 
 rules:
   - IP-CIDR,<VPS_IP>/32,DIRECT,no-resolve
-  - RULE-SET,reject,REJECT
-  - RULE-SET,custom-reject,REJECT
-  - RULE-SET,custom-proxy,🚀 节点选择
-  - GEOSITE,github,🚀 节点选择
-  - RULE-SET,custom-direct,DIRECT
-  - GEOSITE,microsoft,DIRECT
-  - RULE-SET,icloud,DIRECT
-  - RULE-SET,apple,DIRECT
-  - RULE-SET,google,🚀 节点选择
-  - RULE-SET,gfw,🚀 节点选择
-  - RULE-SET,proxy,🚀 节点选择
-  - RULE-SET,direct,DIRECT
-  - GEOSITE,cn,DIRECT
-  - RULE-SET,lancidr,DIRECT,no-resolve
-  - RULE-SET,cncidr,DIRECT
+  - RULE-SET,gh-reject,REJECT
+  - RULE-SET,gh-reject-domain,REJECT
+  - RULE-SET,gh-proxy,🚀 节点选择
+  - RULE-SET,gh-direct,DIRECT
+  - RULE-SET,gh-proxy-domain,🚀 节点选择
+  - RULE-SET,gh-direct-domain,DIRECT
+  - RULE-SET,gh-cn-ip,DIRECT
   - GEOIP,LAN,DIRECT,no-resolve
   - GEOIP,CN,DIRECT
   - MATCH,🚀 节点选择

@@ -1,0 +1,36 @@
+name: Sync Unified Clash Rule Bundles
+
+on:
+  schedule:
+    - cron: "0 20 * * *" # Daily at 04:00 CST (20:00 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild unified rule bundles
+        run: python3 scripts/build_bundles.py
+
+      - name: Commit and push if updated
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet bundle/; then
+            git add bundle/
+            git commit -m "chore: auto-sync unified rule bundles"
+            git push
+          else
+            echo "Bundles are already up to date."
+          fi
