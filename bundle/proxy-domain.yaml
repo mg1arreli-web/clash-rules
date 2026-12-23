@@ -1,5 +1,5 @@
 # Unified PROXY domain bundle (Loyalsoldier google + gfw + proxy, excluding Steam/Microsoft/Logitech/Apple)
-# Total entries: 26873
+# Total entries: 26874
 payload:
   - '+.265.com'
   - '+.2mdn-cn.net'
@@ -24880,6 +24880,7 @@ payload:
   - '+.vodafoneziggo.nl'
   - '+.vokevr.com'
   - '+.vol.moe'
+  - '+.volna.top'
   - '+.volvo'
   - '+.volvo-truck.nl'
   - '+.volvo.ca'
