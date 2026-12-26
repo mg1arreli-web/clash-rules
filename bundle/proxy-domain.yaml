@@ -1,5 +1,5 @@
 # Unified PROXY domain bundle (Loyalsoldier google + gfw + proxy, excluding Steam/Microsoft/Logitech/Apple)
-# Total entries: 26879
+# Total entries: 26880
 payload:
   - '+.265.com'
   - '+.2mdn-cn.net'
@@ -1629,6 +1629,7 @@ payload:
   - '+.gjczz.com'
   - '+.glarity.app'
   - '+.glass8.eu'
+  - '+.gle'
   - '+.global.ssl.fastly.net'
   - '+.globaljihad.net'
   - '+.globalrescue.net'
@@ -1669,6 +1670,8 @@ payload:
   - '+.goodreaders.com'
   - '+.goodreads.com'
   - '+.goofind.com'
+  - '+.goog'
+  - '+.google'
   - '+.google.ac'
   - '+.google.ad'
   - '+.google.ae'
@@ -4243,6 +4246,7 @@ payload:
   - '+.weijingsheng.org'
   - '+.weiming.info'
   - '+.weisuo.ws'
+  - '+.welib.gl'
   - '+.welt.de'
   - '+.wemigrate.org'
   - '+.wengewang.org'
@@ -13405,7 +13409,6 @@ payload:
   - '+.glam0ur.com'
   - '+.glamourtits.com'
   - '+.glasamerike.net'
-  - '+.gle'
   - '+.gleline.com'
   - '+.glitchprod.com'
   - '+.glitchproductions.store'
@@ -13541,11 +13544,9 @@ payload:
   - '+.goodporno.cc'
   - '+.goodsexporn.org'
   - '+.goodsrv.de'
-  - '+.goog'
   - '+.googel.com'
   - '+.googil.com'
   - '+.googl.com'
-  - '+.google'
   - '+.google-access.net'
   - '+.google-syndication.com'
   - '+.google.berlin'
