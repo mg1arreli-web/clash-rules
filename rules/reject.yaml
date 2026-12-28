@@ -24,3 +24,13 @@ payload:
   - AND,((PROCESS-NAME,language_server_linux_x64),(DOMAIN,play.googleapis.com))
   - AND,((PROCESS-NAME,Antigravity),(DOMAIN,play.googleapis.com))
 
+  # 通用遥测与广告归因域名（实测高频漏流）
+  - DOMAIN,firebaselogging-pa.googleapis.com
+  - DOMAIN,clientmetrics-pa.googleapis.com
+  - DOMAIN,crashlyticsreports-pa.googleapis.com
+  - DOMAIN-SUFFIX,app-ads-services.com
+  - DOMAIN-SUFFIX,adtrafficquality.google
+  - DOMAIN-SUFFIX,bytevcloud.com
+  - DOMAIN,analytics.adjust.com
+  - DOMAIN,bespoke-analytics.razerapi.com
+

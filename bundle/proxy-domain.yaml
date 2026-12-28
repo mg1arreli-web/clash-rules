@@ -1,5 +1,5 @@
 # Unified PROXY domain bundle (Loyalsoldier google + gfw + proxy, excluding Steam/Microsoft/Logitech/Apple)
-# Total entries: 26917
+# Total entries: 26910
 payload:
   - '+.265.com'
   - '+.2mdn-cn.net'
@@ -4414,7 +4414,6 @@ payload:
   - '+.www.powerpointninja.com'
   - '+.www.s4miniarchive.com'
   - '+.www.shadowsocks.com'
-  - '+.www.skype.com'
   - '+.www.tablesgenerator.com'
   - '+.www.taiwanonline.cc'
   - '+.www.wan-press.org'
@@ -6345,7 +6344,6 @@ payload:
   - '+.amcnetworks.com'
   - '+.amcplus.com'
   - '+.amd.com'
-  - '+.amd.com.cn'
   - '+.amdfanstore.com'
   - '+.amdgaming.com'
   - '+.amdigital.co.uk'
@@ -11889,7 +11887,6 @@ payload:
   - '+.exoav.com'
   - '+.exotic-ghana.com'
   - '+.exoticuganda.com'
-  - '+.exp-tas.com'
   - '+.experience-vmware.com'
   - '+.experiencebillmelater.com'
   - '+.expertmaker.com'
@@ -21099,7 +21096,6 @@ payload:
   - '+.ravm.tv'
   - '+.rayark.download'
   - '+.rayark.net'
-  - '+.razer.com'
   - '+.razerofficial.com'
   - '+.razersupport.com'
   - '+.razerzone.jp'
@@ -21305,7 +21301,6 @@ payload:
   - '+.resonabank.co.jp'
   - '+.resoubanana.buzz'
   - '+.resoubang.buzz'
-  - '+.respawnbyrazer.com'
   - '+.restream-media.net'
   - '+.restream.ru'
   - '+.rethink.net'
@@ -22370,9 +22365,7 @@ payload:
   - '+.skyoceanrescue.de'
   - '+.skyoceanrescue.it'
   - '+.skype'
-  - '+.skype.com'
   - '+.skype.net'
-  - '+.skypeassets.com'
   - '+.skypeassets.net'
   - '+.skyperfectjsat.space'
   - '+.skyperfectv.co.jp'

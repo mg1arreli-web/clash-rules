@@ -42,6 +42,7 @@ payload:
   - PROCESS-NAME,OneDrive.exe
   - PROCESS-NAME,OneDrive.Sync.Service.exe
   - PROCESS-NAME,OneDriveStandaloneUpdater.exe
+  - PROCESS-NAME,FileCoAuth.exe
   - PROCESS-NAME,OneDrive
   - DOMAIN-SUFFIX,onedrive.com
   - DOMAIN-SUFFIX,onedrive.live.com
@@ -65,8 +66,16 @@ payload:
   - DOMAIN-SUFFIX,office365.com
   - DOMAIN-SUFFIX,officecdn.microsoft.com
   - DOMAIN-SUFFIX,microsoft.com
+  - DOMAIN-SUFFIX,microsoft
+  - DOMAIN-SUFFIX,cloud.microsoft
   - DOMAIN-SUFFIX,microsoftonline.com
   - DOMAIN-SUFFIX,microsoftapp.net
+  - DOMAIN-SUFFIX,skype.com
+  - DOMAIN-SUFFIX,skypeassets.com
+  - DOMAIN-SUFFIX,officeppe.com
+  - DOMAIN-SUFFIX,exp-tas.com
+  - DOMAIN-SUFFIX,ceipmsn.com
+  - DOMAIN-SUFFIX,img-s-msn-com.akamaized.net
   - DOMAIN-SUFFIX,msftconnecttest.com
   - DOMAIN-SUFFIX,msftncsi.com
   - DOMAIN-SUFFIX,msedge.net
@@ -85,6 +94,7 @@ payload:
   - DOMAIN-SUFFIX,wns.windows.com
   - DOMAIN-SUFFIX,xbox.com
   - DOMAIN-SUFFIX,xboxlive.com
+  - DOMAIN-SUFFIX,xboxservices.com
   - DOMAIN-SUFFIX,gamepass.com
   - DOMAIN-SUFFIX,azureedge.net
   - DOMAIN-SUFFIX,azurefd.net
@@ -97,7 +107,8 @@ payload:
   - DOMAIN-SUFFIX,aka.ms
 
   # ------------------------------------------------------------------
-  # 3. Logitech / 罗技 G HUB（防止国内更新源反复撞代理报错刷屏）
+  # 3. 外设软件与显卡驱动大流量更新（Logitech / Razer / NVIDIA / AMD）
+  #    放在 gh-proxy-domain 之前，防止驱动、NGX/DLSS 与外设包走代理
   # ------------------------------------------------------------------
   - PROCESS-NAME,lghub.exe
   - PROCESS-NAME,lghub_agent.exe
@@ -112,12 +123,28 @@ payload:
   - DOMAIN-SUFFIX,logi.com
   - DOMAIN-SUFFIX,logi.com.cn
   - DOMAIN-SUFFIX,logitech.io
+  - PROCESS-NAME,RazerAppEngine.exe
+  - PROCESS-NAME,Razer Synapse Service.exe
+  - DOMAIN-SUFFIX,razer.com
+  - DOMAIN-SUFFIX,razerzone.com
+  - DOMAIN-SUFFIX,razerapi.com
+  - DOMAIN-SUFFIX,download.nvidia.com
+  - DOMAIN-SUFFIX,ota.nvidia.com
+  - DOMAIN-SUFFIX,gfe.nvidia.com
+  - DOMAIN-SUFFIX,gxn.nvidia.com
+  - DOMAIN-SUFFIX,gx.nvidia.com
+  - DOMAIN-SUFFIX,nvidia.cn
+  - DOMAIN-SUFFIX,drivers.amd.com
+  - DOMAIN-SUFFIX,download.amd.com
+  - DOMAIN-SUFFIX,amd.com.cn
 
   # ------------------------------------------------------------------
   # 4. 国内常见大流量与实测漏网域名（抖音 / 字节 / 华数 / 阿里 / 拼多多 / 腾讯 / 网易 / 百度等）
   # ------------------------------------------------------------------
   - DOMAIN-SUFFIX,douyinpic.com
   - DOMAIN-SUFFIX,douyinvod.com
+  - DOMAIN-SUFFIX,douyinstatic.com
+  - DOMAIN-SUFFIX,idouyinvod.com
   - DOMAIN-SUFFIX,douyin.com
   - DOMAIN-SUFFIX,douyincdn.com
   - DOMAIN-SUFFIX,douyinliving.com
@@ -126,9 +153,13 @@ payload:
   - DOMAIN-SUFFIX,bytedance.com
   - DOMAIN-SUFFIX,bytedance.net
   - DOMAIN-SUFFIX,bytecdn.cn
+  - DOMAIN-SUFFIX,byteeffecttos.com
+  - DOMAIN-SUFFIX,bytegecko.com
   - DOMAIN-SUFFIX,snssdk.com
   - DOMAIN-SUFFIX,toutiao.com
   - DOMAIN-SUFFIX,zjcdn.com
+  - DOMAIN-SUFFIX,ndcpp.com
+  - DOMAIN-SUFFIX,wmzfylgdsz.com
   - DOMAIN-SUFFIX,wasu.tv
   - DOMAIN-SUFFIX,bilibili.com
   - DOMAIN-SUFFIX,bilivideo.com
@@ -145,6 +176,7 @@ payload:
   - DOMAIN-SUFFIX,taobao.com
   - DOMAIN-SUFFIX,tmall.com
   - DOMAIN-SUFFIX,alipay.com
+  - DOMAIN-SUFFIX,alipayobjects.com
   - DOMAIN-SUFFIX,pinduoduo.com
   - DOMAIN-SUFFIX,pddpic.com
   - DOMAIN-SUFFIX,yangkeduo.com
@@ -171,6 +203,7 @@ payload:
   - DOMAIN-SUFFIX,huawei.com
   - DOMAIN-SUFFIX,hicloud.com
   - DOMAIN-SUFFIX,tfogc.com
+  - DOMAIN,cn.pool.ntp.org
 
   # ------------------------------------------------------------------
   # 5. 内网与 Tailscale 网段（no-resolve 避免触发远程 DNS）

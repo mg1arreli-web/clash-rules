@@ -10,7 +10,7 @@
 |---|---|---|---|
 | `rules/reject.yaml` | `classical` | Bilibili P2P/STUN/PCDN 拦截 + **Antigravity Clearcut 遥测拦截（按进程精准拦截 `play.googleapis.com`）** | 客户端每小时拉取 |
 | `rules/proxy.yaml` | `classical` | 高优先级代理（GitHub、Google/Antigravity、OpenAI/Claude） | 客户端每小时拉取 |
-| `rules/direct.yaml` | `classical` | 大流量直连（Steam、Microsoft/OneDrive/SharePoint、Logitech G HUB、国内常见漏网域名、局域网与 Tailscale 网段） | 客户端每小时拉取 |
+| `rules/direct.yaml` | `classical` | 大流量直连（Steam、Microsoft/OneDrive/SharePoint/`.microsoft`/Skype/Xbox、Logitech/Razer、NVIDIA/AMD 驱动更新、国内漏网域名、局域网与 Tailscale 网段） | 客户端每小时拉取 |
 | `bundle/reject-domain.yaml` | `domain` | 上游广告/追踪拦截域名合集 | GitHub Actions 每日 04:00 自动更新 |
 | `bundle/direct-domain.yaml` | `domain` | iCloud + Apple + 国内直连域名合集 | GitHub Actions 每日 04:00 自动更新 |
 | `bundle/proxy-domain.yaml` | `domain` | Google + GFW + 海外代理域名合集（自动剔除 Steam/Microsoft/Logitech/Apple） | GitHub Actions 每日 04:00 自动更新 |

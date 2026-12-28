@@ -59,14 +59,19 @@ def main():
     lancidr = fetch_payload("lancidr.txt")
     cncidr = fetch_payload("cncidr.txt")
 
-    # Strip apple/icloud/microsoft/onedrive/steam/logitech from proxy-domain so direct always wins cleanly
+    # Strip apple/icloud/microsoft/onedrive/steam/logitech/razer/skype/gpu-driver/cn-cdn from proxy-domain so direct always wins cleanly
     direct_force_keywords = (
         "steam", "valvesoftware", "blizzard", "battle.net",
         "onedrive", "sharepoint", "microsoftpersonalcontent", "1drv.", "skydrive",
-        "microsoft.com", "microsoftonline.com", "microsoftapp.net", "windows.com",
-        "windowsupdate.com", "office.com", "office365.com", "live.com", "xbox",
-        "gamepass.com", "bing.com", "bing.net", "msn.com", "msftconnecttest",
-        "logitech", "logi.com", "icloud.com", "apple.com", "mzstatic.com",
+        "microsoft.com", "cloud.microsoft", "microsoftonline.com", "microsoftapp.net",
+        "windows.com", "windowsupdate.com", "office.com", "office365.com", "officeppe.com",
+        "live.com", "xbox", "gamepass.com", "bing.com", "bing.net", "msn.com",
+        "msftconnecttest", "skype.com", "skypeassets.com", "exp-tas.com",
+        "logitech", "logi.com", "razer.com", "razerzone.com", "razerapi.com",
+        "download.nvidia.com", "nvidia.cn", "drivers.amd.com", "amd.com.cn",
+        "douyinstatic.com", "idouyinvod.com", "byteeffecttos.com", "bytegecko.com",
+        "alipayobjects.com", "ndcpp.com", "wmzfylgdsz.com",
+        "icloud.com", "apple.com", "mzstatic.com",
     )
     apple_icloud_set = set(icloud) | set(apple)
 
