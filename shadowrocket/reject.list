@@ -1,0 +1,20 @@
+# Shadowrocket REJECT rules (synced from rules/reject.yaml; excludes desktop PROCESS-NAME/AND/REGEX)
+# Total entries: 18
+DOMAIN,stun.chat.bilibili.com
+DOMAIN,stun6.chat.bilibili.com
+DOMAIN-SUFFIX,mcdn.bilivideo.cn
+DOMAIN-SUFFIX,mcdn.bilivideo.com
+DOMAIN-SUFFIX,pcdn.bilivideo.cn
+DOMAIN-SUFFIX,pcdn.bilivideo.com
+DOMAIN-SUFFIX,p2p.bilivideo.cn
+DOMAIN-SUFFIX,p2p.bilivideo.com
+DOMAIN-SUFFIX,szbdyd.com
+DOMAIN,live-trace.bilibili.com
+DOMAIN,firebaselogging-pa.googleapis.com
+DOMAIN,clientmetrics-pa.googleapis.com
+DOMAIN,crashlyticsreports-pa.googleapis.com
+DOMAIN-SUFFIX,app-ads-services.com
+DOMAIN-SUFFIX,adtrafficquality.google
+DOMAIN-SUFFIX,bytevcloud.com
+DOMAIN,analytics.adjust.com
+DOMAIN,bespoke-analytics.razerapi.com

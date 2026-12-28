@@ -3,6 +3,11 @@ name: Sync Unified Clash Rule Bundles
 on:
   schedule:
     - cron: "0 20 * * *" # Daily at 04:00 CST (20:00 UTC)
+  push:
+    branches:
+      - main
+    paths:
+      - "rules/**"
   workflow_dispatch:
 
 permissions:
@@ -27,8 +32,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet bundle/; then
-            git add bundle/
+          if ! git diff --quiet bundle/ shadowrocket/; then
+            git add bundle/ shadowrocket/
             git commit -m "chore: auto-sync unified rule bundles"
             git push
           else

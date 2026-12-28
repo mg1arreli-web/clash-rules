@@ -1,0 +1,8 @@
+#!name=Unified Direct & Telemetry Patch
+#!desc=与 mg1arreli-web/clash-rules 同源：OneDrive/Microsoft/Steam/Logitech/Razer/国内漏网域名直连 + 移动广告遥测拦截（叠加到现有配置之上，不替换原 .conf）
+#!system=ios
+
+[Rule]
+RULE-SET,https://fastly.jsdelivr.net/gh/mg1arreli-web/clash-rules@main/shadowrocket/reject.list,REJECT
+RULE-SET,https://fastly.jsdelivr.net/gh/mg1arreli-web/clash-rules@main/shadowrocket/proxy.list,PROXY
+RULE-SET,https://fastly.jsdelivr.net/gh/mg1arreli-web/clash-rules@main/shadowrocket/direct.list,DIRECT
