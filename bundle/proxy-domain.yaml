@@ -1,5 +1,5 @@
 # Unified PROXY domain bundle (Loyalsoldier google + gfw + proxy, excluding Steam/Microsoft/Logitech/Apple)
-# Total entries: 27025
+# Total entries: 27026
 payload:
   - '+.265.com'
   - '+.2mdn-cn.net'
@@ -23994,6 +23994,7 @@ payload:
   - '+.tsundora.com'
   - '+.tsuradou.noonvob.com'
   - '+.tsyum.com'
+  - '+.tt.ru'
   - '+.ttcdn-us.com'
   - '+.ttlivecdn.com'
   - '+.ttoverseaus.net'
